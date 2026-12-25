@@ -1,0 +1,293 @@
+source_table,raw_line,column,raw_value,clean_value,reason
+aircraft,8,tail_number,FAKE-007  ,FAKE-007,text_case_or_spacing
+aircraft,12,model,Imaginary  Marmalade  7,Imaginary Marmalade 7,text_case_or_spacing
+aircraft,8,joined_fleet_at,2023-06-05T00:00Z,2023-06-05T00:00:00Z,time_other_format
+part,5,part_number, FAKE-P004,FAKE-P004,text_case_or_spacing
+part,14,part_number,Fake-P002,FAKE-P002,text_case_or_spacing
+part,10,part_name, Pretend sky screen,Pretend sky screen,text_case_or_spacing
+maintenance_event,25,tail_number,FAKE-007  ,FAKE-007,text_case_or_spacing
+maintenance_event,57,tail_number,FAKE-006  ,FAKE-006,text_case_or_spacing
+maintenance_event,78,tail_number,Fake-010,FAKE-010,text_case_or_spacing
+maintenance_event,79,tail_number,Fake-006,FAKE-006,text_case_or_spacing
+maintenance_event,107,tail_number,fake-009,FAKE-009,text_case_or_spacing
+maintenance_event,125,tail_number,FAKE-004  ,FAKE-004,text_case_or_spacing
+maintenance_event,133,tail_number,FAKE-006  ,FAKE-006,text_case_or_spacing
+maintenance_event,138,tail_number,FAKE-005  ,FAKE-005,text_case_or_spacing
+maintenance_event,171,tail_number, FAKE-010,FAKE-010,text_case_or_spacing
+maintenance_event,186,tail_number,FAKE-011  ,FAKE-011,text_case_or_spacing
+maintenance_event,18,maintenance_type,Unscheduled,unscheduled,text_case_or_spacing
+maintenance_event,52,maintenance_type,SCHEDULED,scheduled,text_case_or_spacing
+maintenance_event,72,maintenance_type,scheduled  ,scheduled,text_case_or_spacing
+maintenance_event,150,maintenance_type,unscheduled  ,unscheduled,text_case_or_spacing
+maintenance_event,154,maintenance_type,unscheduled  ,unscheduled,text_case_or_spacing
+maintenance_event,176,maintenance_type,UNSCHEDULED,unscheduled,text_case_or_spacing
+maintenance_event,198,maintenance_type,UNSCHEDULED,unscheduled,text_case_or_spacing
+maintenance_event,210,maintenance_type,Scheduled,scheduled,text_case_or_spacing
+maintenance_event,214,maintenance_type,Unscheduled,unscheduled,text_case_or_spacing
+maintenance_event,217,maintenance_type,Scheduled,scheduled,text_case_or_spacing
+maintenance_event,15,reason,planned inspection  ,planned inspection,text_case_or_spacing
+maintenance_event,85,reason,HYDRAULICS,hydraulics,text_case_or_spacing
+maintenance_event,96,reason,ELECTRICAL,electrical,text_case_or_spacing
+maintenance_event,104,reason,avionics  ,avionics,text_case_or_spacing
+maintenance_event,132,reason, electrical,electrical,text_case_or_spacing
+maintenance_event,135,reason, planned inspection,planned inspection,text_case_or_spacing
+maintenance_event,159,reason, planned inspection,planned inspection,text_case_or_spacing
+maintenance_event,167,reason,electrical  ,electrical,text_case_or_spacing
+maintenance_event,187,reason,hydraulics  ,hydraulics,text_case_or_spacing
+maintenance_event,189,reason, engine,engine,text_case_or_spacing
+maintenance_event,4,is_grounding,TRUE,1,flag_spelling
+maintenance_event,9,is_grounding,no,0,flag_spelling
+maintenance_event,39,is_grounding,TRUE,1,flag_spelling
+maintenance_event,50,is_grounding,Y,1,flag_spelling
+maintenance_event,54,is_grounding,Y,1,flag_spelling
+maintenance_event,70,is_grounding,TRUE,1,flag_spelling
+maintenance_event,75,is_grounding,False,0,flag_spelling
+maintenance_event,95,is_grounding,no,0,flag_spelling
+maintenance_event,103,is_grounding,TRUE,1,flag_spelling
+maintenance_event,111,is_grounding,no,0,flag_spelling
+maintenance_event,112,is_grounding,Y,1,flag_spelling
+maintenance_event,124,is_grounding,TRUE,1,flag_spelling
+maintenance_event,136,is_grounding,Y,1,flag_spelling
+maintenance_event,143,is_grounding,no,0,flag_spelling
+maintenance_event,165,is_grounding,Y,1,flag_spelling
+maintenance_event,167,is_grounding,Y,1,flag_spelling
+maintenance_event,168,is_grounding,no,0,flag_spelling
+maintenance_event,192,is_grounding,False,0,flag_spelling
+maintenance_event,205,is_grounding,N,0,flag_spelling
+maintenance_event,232,is_grounding,Y,1,flag_spelling
+maintenance_event,25,started_at,2025-02-11 16:22:00,2025-02-11T16:22:00Z,time_without_zone
+maintenance_event,41,started_at,2025-03-12T04:03Z,2025-03-12T04:03:00Z,time_other_format
+maintenance_event,114,started_at,2025-07-17 06:00:00,2025-07-17T06:00:00Z,time_without_zone
+maintenance_event,121,started_at,2025-07-27T22:14Z,2025-07-27T22:14:00Z,time_other_format
+maintenance_event,122,started_at,2025-07-29T09:38:00+02:00,2025-07-29T07:38:00Z,time_other_format
+maintenance_event,125,started_at,2025-07-30 06:00:00,2025-07-30T06:00:00Z,time_without_zone
+maintenance_event,140,started_at,2025-08-24T08:00:00+02:00,2025-08-24T06:00:00Z,time_other_format
+maintenance_event,145,started_at,2025-09-01 20:52:00,2025-09-01T20:52:00Z,time_without_zone
+maintenance_event,163,started_at,2025-09-24 08:07:00,2025-09-24T08:07:00Z,time_without_zone
+maintenance_event,176,started_at,2025-10-13T08:29Z,2025-10-13T08:29:00Z,time_other_format
+maintenance_event,191,started_at,2025-10-29 05:39:00,2025-10-29T05:39:00Z,time_without_zone
+maintenance_event,226,started_at,2025-07-29 07:38:00,2025-07-29T07:38:00Z,time_without_zone
+maintenance_event,229,started_at,2025-03-06T14:24Z,2025-03-06T14:24:00Z,time_other_format
+maintenance_event,232,started_at,06 Mar 2025 08:00 UTC,2025-03-06T08:00:00Z,time_other_format
+maintenance_event,12,ended_at,23 Jan 2025 11:14 UTC,2025-01-23T11:14:00Z,time_other_format
+maintenance_event,25,ended_at,2025-02-17T10:20:00+02:00,2025-02-17T08:20:00Z,time_other_format
+maintenance_event,39,ended_at,2025-03-09T02:55Z,2025-03-09T02:55:00Z,time_other_format
+maintenance_event,85,ended_at,2025-06-02T03:43Z,2025-06-02T03:43:00Z,time_other_format
+maintenance_event,106,ended_at,2025-07-08T17:44Z,2025-07-08T17:44:00Z,time_other_format
+maintenance_event,132,ended_at,2025-08-07T02:16:00+02:00,2025-08-07T00:16:00Z,time_other_format
+maintenance_event,157,ended_at,2025-09-22 17:12:00,2025-09-22T17:12:00Z,time_without_zone
+maintenance_event,184,ended_at,22 Oct 2025 11:42 UTC,2025-10-22T11:42:00Z,time_other_format
+maintenance_event,193,ended_at,01 Nov 2025 02:14 UTC,2025-11-01T02:14:00Z,time_other_format
+flight,85,tail_number, FAKE-001,FAKE-001,text_case_or_spacing
+flight,106,tail_number,Fake-011,FAKE-011,text_case_or_spacing
+flight,107,tail_number,fake-001,FAKE-001,text_case_or_spacing
+flight,141,tail_number, FAKE-004,FAKE-004,text_case_or_spacing
+flight,187,tail_number,Fake-005,FAKE-005,text_case_or_spacing
+flight,199,tail_number, FAKE-011,FAKE-011,text_case_or_spacing
+flight,286,tail_number, FAKE-004,FAKE-004,text_case_or_spacing
+flight,500,tail_number,fake-010,FAKE-010,text_case_or_spacing
+flight,531,tail_number, FAKE-002,FAKE-002,text_case_or_spacing
+flight,567,tail_number,Fake-005,FAKE-005,text_case_or_spacing
+flight,634,tail_number, FAKE-001,FAKE-001,text_case_or_spacing
+flight,660,tail_number,Fake-003,FAKE-003,text_case_or_spacing
+flight,703,tail_number,fake-002,FAKE-002,text_case_or_spacing
+flight,714,tail_number,fake-009,FAKE-009,text_case_or_spacing
+flight,776,tail_number,Fake-002,FAKE-002,text_case_or_spacing
+flight,804,tail_number,fake-002,FAKE-002,text_case_or_spacing
+flight,851,tail_number, FAKE-003,FAKE-003,text_case_or_spacing
+flight,899,tail_number, FAKE-004,FAKE-004,text_case_or_spacing
+flight,959,tail_number, FAKE-011,FAKE-011,text_case_or_spacing
+flight,1248,tail_number, FAKE-003,FAKE-003,text_case_or_spacing
+flight,1340,tail_number, FAKE-010,FAKE-010,text_case_or_spacing
+flight,1347,tail_number,Fake-001,FAKE-001,text_case_or_spacing
+flight,1382,tail_number, FAKE-007,FAKE-007,text_case_or_spacing
+flight,1426,tail_number,Fake-009,FAKE-009,text_case_or_spacing
+flight,1452,tail_number,fake-004,FAKE-004,text_case_or_spacing
+flight,1639,tail_number,fake-011,FAKE-011,text_case_or_spacing
+flight,1781,tail_number,FAKE-009  ,FAKE-009,text_case_or_spacing
+flight,1848,tail_number,FAKE-012  ,FAKE-012,text_case_or_spacing
+flight,1855,tail_number, FAKE-003,FAKE-003,text_case_or_spacing
+flight,1884,tail_number,fake-012,FAKE-012,text_case_or_spacing
+flight,1916,tail_number,fake-012,FAKE-012,text_case_or_spacing
+flight,1954,tail_number,FAKE-008  ,FAKE-008,text_case_or_spacing
+flight,1986,tail_number, FAKE-005,FAKE-005,text_case_or_spacing
+flight,2043,tail_number,FAKE-005  ,FAKE-005,text_case_or_spacing
+flight,2095,tail_number,fake-007,FAKE-007,text_case_or_spacing
+flight,2122,tail_number,Fake-002,FAKE-002,text_case_or_spacing
+flight,2133,tail_number,FAKE-006  ,FAKE-006,text_case_or_spacing
+flight,2175,tail_number,fake-001,FAKE-001,text_case_or_spacing
+flight,2236,tail_number,fake-004,FAKE-004,text_case_or_spacing
+flight,2246,tail_number,FAKE-002  ,FAKE-002,text_case_or_spacing
+flight,2346,tail_number,fake-007,FAKE-007,text_case_or_spacing
+flight,2426,tail_number, FAKE-001,FAKE-001,text_case_or_spacing
+flight,2455,tail_number,fake-012,FAKE-012,text_case_or_spacing
+flight,2538,tail_number, FAKE-012,FAKE-012,text_case_or_spacing
+flight,2558,tail_number,fake-005,FAKE-005,text_case_or_spacing
+flight,2629,tail_number, FAKE-003,FAKE-003,text_case_or_spacing
+flight,2649,tail_number, FAKE-003,FAKE-003,text_case_or_spacing
+flight,2652,tail_number, FAKE-002,FAKE-002,text_case_or_spacing
+flight,2656,tail_number, FAKE-001,FAKE-001,text_case_or_spacing
+flight,2660,tail_number, FAKE-009,FAKE-009,text_case_or_spacing
+flight,2784,tail_number,Fake-011,FAKE-011,text_case_or_spacing
+flight,2801,tail_number, FAKE-002,FAKE-002,text_case_or_spacing
+flight,2916,tail_number,Fake-007,FAKE-007,text_case_or_spacing
+flight,2917,tail_number,FAKE-004  ,FAKE-004,text_case_or_spacing
+flight,3097,tail_number,fake-002,FAKE-002,text_case_or_spacing
+flight,3158,tail_number,fake-006,FAKE-006,text_case_or_spacing
+flight,3223,tail_number,FAKE-007  ,FAKE-007,text_case_or_spacing
+flight,3303,tail_number,FAKE-008  ,FAKE-008,text_case_or_spacing
+flight,3421,tail_number,Fake-006,FAKE-006,text_case_or_spacing
+flight,3442,tail_number,fake-005,FAKE-005,text_case_or_spacing
+flight,45,took_off_at,2025-01-06 06:23:00,2025-01-06T06:23:00Z,time_without_zone
+flight,69,took_off_at,09 Jan 2025 07:13 UTC,2025-01-09T07:13:00Z,time_other_format
+flight,157,took_off_at,2025-01-18T08:34:00+02:00,2025-01-18T06:34:00Z,time_other_format
+flight,232,took_off_at,26 Jan 2025 08:57 UTC,2025-01-26T08:57:00Z,time_other_format
+flight,240,took_off_at,2025-01-27T07:34Z,2025-01-27T07:34:00Z,time_other_format
+flight,247,took_off_at,2025-01-28 06:54:00,2025-01-28T06:54:00Z,time_without_zone
+flight,368,took_off_at,2025-02-11T08:21Z,2025-02-11T08:21:00Z,time_other_format
+flight,536,took_off_at,2025-03-02 15:47:00,2025-03-02T15:47:00Z,time_without_zone
+flight,606,took_off_at,10 Mar 2025 07:19 UTC,2025-03-10T07:19:00Z,time_other_format
+flight,710,took_off_at,2025-03-22 16:06:00,2025-03-22T16:06:00Z,time_without_zone
+flight,736,took_off_at,2025-03-25T06:22Z,2025-03-25T06:22:00Z,time_other_format
+flight,954,took_off_at,2025-04-18T09:13:00+02:00,2025-04-18T07:13:00Z,time_other_format
+flight,1034,took_off_at,2025-04-27 07:26:00,2025-04-27T07:26:00Z,time_without_zone
+flight,1046,took_off_at,29 Apr 2025 06:37 UTC,2025-04-29T06:37:00Z,time_other_format
+flight,1082,took_off_at,02 May 2025 14:15 UTC,2025-05-02T14:15:00Z,time_other_format
+flight,1088,took_off_at,2025-05-03T08:52:00+02:00,2025-05-03T06:52:00Z,time_other_format
+flight,1131,took_off_at,2025-05-07T10:59:00+02:00,2025-05-07T08:59:00Z,time_other_format
+flight,1135,took_off_at,2025-05-08T06:47Z,2025-05-08T06:47:00Z,time_other_format
+flight,1280,took_off_at,2025-05-23T17:35:00+02:00,2025-05-23T15:35:00Z,time_other_format
+flight,1291,took_off_at,25 May 2025 06:58 UTC,2025-05-25T06:58:00Z,time_other_format
+flight,1389,took_off_at,2025-06-04 16:30:00,2025-06-04T16:30:00Z,time_without_zone
+flight,1636,took_off_at,30 Jun 2025 14:52 UTC,2025-06-30T14:52:00Z,time_other_format
+flight,1639,took_off_at,2025-07-01 06:47:00,2025-07-01T06:47:00Z,time_without_zone
+flight,1700,took_off_at,2025-07-06 07:11:00,2025-07-06T07:11:00Z,time_without_zone
+flight,1713,took_off_at,2025-07-07T18:50:00+02:00,2025-07-07T16:50:00Z,time_other_format
+flight,1874,took_off_at,2025-07-23 08:42:00,2025-07-23T08:42:00Z,time_without_zone
+flight,1883,took_off_at,2025-07-24T10:58:00+02:00,2025-07-24T08:58:00Z,time_other_format
+flight,1951,took_off_at,2025-07-30 08:40:00,2025-07-30T08:40:00Z,time_without_zone
+flight,2107,took_off_at,16 Aug 2025 08:23 UTC,2025-08-16T08:23:00Z,time_other_format
+flight,2219,took_off_at,27 Aug 2025 08:50 UTC,2025-08-27T08:50:00Z,time_other_format
+flight,2225,took_off_at,2025-08-28T08:26Z,2025-08-28T08:26:00Z,time_other_format
+flight,2267,took_off_at,2025-09-02T06:09Z,2025-09-02T06:09:00Z,time_other_format
+flight,2274,took_off_at,2025-09-02T18:49:00+02:00,2025-09-02T16:49:00Z,time_other_format
+flight,2291,took_off_at,2025-09-04 06:32:00,2025-09-04T06:32:00Z,time_without_zone
+flight,2302,took_off_at,2025-09-05T09:02:00+02:00,2025-09-05T07:02:00Z,time_other_format
+flight,2373,took_off_at,2025-09-12 06:19:00,2025-09-12T06:19:00Z,time_without_zone
+flight,2433,took_off_at,17 Sep 2025 08:42 UTC,2025-09-17T08:42:00Z,time_other_format
+flight,2507,took_off_at,2025-09-25 07:32:00,2025-09-25T07:32:00Z,time_without_zone
+flight,2573,took_off_at,2025-10-01T14:28Z,2025-10-01T14:28:00Z,time_other_format
+flight,2594,took_off_at,2025-10-03T16:49:00+02:00,2025-10-03T14:49:00Z,time_other_format
+flight,2665,took_off_at,2025-10-10T10:39:00+02:00,2025-10-10T08:39:00Z,time_other_format
+flight,2696,took_off_at,2025-10-13T17:32:00+02:00,2025-10-13T15:32:00Z,time_other_format
+flight,2715,took_off_at,15 Oct 2025 08:57 UTC,2025-10-15T08:57:00Z,time_other_format
+flight,2760,took_off_at,20 Oct 2025 14:40 UTC,2025-10-20T14:40:00Z,time_other_format
+flight,2939,took_off_at,2025-11-08T15:43Z,2025-11-08T15:43:00Z,time_other_format
+flight,2969,took_off_at,2025-11-13 06:30:00,2025-11-13T06:30:00Z,time_without_zone
+flight,3045,took_off_at,2025-11-21T08:02:00+02:00,2025-11-21T06:02:00Z,time_other_format
+flight,3054,took_off_at,2025-11-21T18:20:00+02:00,2025-11-21T16:20:00Z,time_other_format
+flight,3195,took_off_at,2025-12-07 06:50:00,2025-12-07T06:50:00Z,time_without_zone
+flight,3223,took_off_at,2025-12-10T07:18Z,2025-12-10T07:18:00Z,time_other_format
+flight,3240,took_off_at,2025-12-12 06:39:00,2025-12-12T06:39:00Z,time_without_zone
+flight,3325,took_off_at,21 Dec 2025 07:57 UTC,2025-12-21T07:57:00Z,time_other_format
+flight,3360,took_off_at,2025-12-25T07:07Z,2025-12-25T07:07:00Z,time_other_format
+flight,3413,took_off_at,2025-12-31 16:26:00,2025-12-31T16:26:00Z,time_without_zone
+flight,48,landed_at,2025-01-06T11:21Z,2025-01-06T11:21:00Z,time_other_format
+flight,50,landed_at,2025-01-06 17:48:00,2025-01-06T17:48:00Z,time_without_zone
+flight,74,landed_at,2025-01-10 08:53:00,2025-01-10T08:53:00Z,time_without_zone
+flight,97,landed_at,2025-01-12T20:00:00+02:00,2025-01-12T18:00:00Z,time_other_format
+flight,118,landed_at,2025-01-14T13:52:00+02:00,2025-01-14T11:52:00Z,time_other_format
+flight,155,landed_at,2025-01-18 07:44:00,2025-01-18T07:44:00Z,time_without_zone
+flight,496,landed_at,2025-02-26 10:40:00,2025-02-26T10:40:00Z,time_without_zone
+flight,514,landed_at,28 Feb 2025 09:29 UTC,2025-02-28T09:29:00Z,time_other_format
+flight,569,landed_at,2025-03-06T11:45:00+02:00,2025-03-06T09:45:00Z,time_other_format
+flight,619,landed_at,2025-03-11T10:09Z,2025-03-11T10:09:00Z,time_other_format
+flight,753,landed_at,2025-03-27T09:32Z,2025-03-27T09:32:00Z,time_other_format
+flight,771,landed_at,29 Mar 2025 11:29 UTC,2025-03-29T11:29:00Z,time_other_format
+flight,825,landed_at,2025-04-04T11:31Z,2025-04-04T11:31:00Z,time_other_format
+flight,858,landed_at,2025-04-07 10:12:00,2025-04-07T10:12:00Z,time_without_zone
+flight,901,landed_at,2025-04-12T09:30Z,2025-04-12T09:30:00Z,time_other_format
+flight,902,landed_at,2025-04-12 09:38:00,2025-04-12T09:38:00Z,time_without_zone
+flight,910,landed_at,2025-04-13T11:12:00+02:00,2025-04-13T09:12:00Z,time_other_format
+flight,936,landed_at,2025-04-16T11:39:00+02:00,2025-04-16T09:39:00Z,time_other_format
+flight,996,landed_at,2025-04-22T11:09:00+02:00,2025-04-22T09:09:00Z,time_other_format
+flight,1095,landed_at,2025-05-04 07:14:00,2025-05-04T07:14:00Z,time_without_zone
+flight,1102,landed_at,2025-05-04 12:22:00,2025-05-04T12:22:00Z,time_without_zone
+flight,1136,landed_at,2025-05-08 08:53:00,2025-05-08T08:53:00Z,time_without_zone
+flight,1302,landed_at,2025-05-26T11:04:00+02:00,2025-05-26T09:04:00Z,time_other_format
+flight,1339,landed_at,2025-05-30 10:09:00,2025-05-30T10:09:00Z,time_without_zone
+flight,1355,landed_at,2025-06-02 07:22:00,2025-06-02T07:22:00Z,time_without_zone
+flight,1370,landed_at,2025-06-03 11:17:00,2025-06-03T11:17:00Z,time_without_zone
+flight,1397,landed_at,2025-06-05T08:55Z,2025-06-05T08:55:00Z,time_other_format
+flight,1409,landed_at,2025-06-06T13:54:00+02:00,2025-06-06T11:54:00Z,time_other_format
+flight,1472,landed_at,2025-06-12T11:53Z,2025-06-12T11:53:00Z,time_other_format
+flight,1476,landed_at,12 Jun 2025 17:40 UTC,2025-06-12T17:40:00Z,time_other_format
+flight,1536,landed_at,2025-06-20T12:02Z,2025-06-20T12:02:00Z,time_other_format
+flight,1627,landed_at,30 Jun 2025 09:29 UTC,2025-06-30T09:29:00Z,time_other_format
+flight,1876,landed_at,24 Jul 2025 08:04 UTC,2025-07-24T08:04:00Z,time_other_format
+flight,1929,landed_at,28 Jul 2025 10:30 UTC,2025-07-28T10:30:00Z,time_other_format
+flight,1943,landed_at,29 Jul 2025 17:00 UTC,2025-07-29T17:00:00Z,time_other_format
+flight,1963,landed_at,2025-08-01T13:47:00+02:00,2025-08-01T11:47:00Z,time_other_format
+flight,1980,landed_at,2025-08-03 09:44:00,2025-08-03T09:44:00Z,time_without_zone
+flight,2085,landed_at,2025-08-14T11:54:00+02:00,2025-08-14T09:54:00Z,time_other_format
+flight,2111,landed_at,2025-08-16 17:28:00,2025-08-16T17:28:00Z,time_without_zone
+flight,2133,landed_at,18 Aug 2025 18:09 UTC,2025-08-18T18:09:00Z,time_other_format
+flight,2218,landed_at,2025-08-27T12:28:00+02:00,2025-08-27T10:28:00Z,time_other_format
+flight,2249,landed_at,2025-08-31T10:45:00+02:00,2025-08-31T08:45:00Z,time_other_format
+flight,2380,landed_at,12 Sep 2025 18:03 UTC,2025-09-12T18:03:00Z,time_other_format
+flight,2553,landed_at,2025-09-29 17:43:00,2025-09-29T17:43:00Z,time_without_zone
+flight,2569,landed_at,01 Oct 2025 11:30 UTC,2025-10-01T11:30:00Z,time_other_format
+flight,2583,landed_at,2025-10-03 08:31:00,2025-10-03T08:31:00Z,time_without_zone
+flight,2608,landed_at,2025-10-05 09:58:00,2025-10-05T09:58:00Z,time_without_zone
+flight,2611,landed_at,05 Oct 2025 09:54 UTC,2025-10-05T09:54:00Z,time_other_format
+flight,2641,landed_at,2025-10-08 09:22:00,2025-10-08T09:22:00Z,time_without_zone
+flight,2708,landed_at,2025-10-15 08:35:00,2025-10-15T08:35:00Z,time_without_zone
+flight,2711,landed_at,2025-10-15T09:20Z,2025-10-15T09:20:00Z,time_other_format
+flight,2783,landed_at,2025-10-22T21:13:00+02:00,2025-10-22T19:13:00Z,time_other_format
+flight,2802,landed_at,24 Oct 2025 15:42 UTC,2025-10-24T15:42:00Z,time_other_format
+flight,2876,landed_at,2025-11-02 08:34:00,2025-11-02T08:34:00Z,time_without_zone
+flight,2898,landed_at,2025-11-04T10:35:00+02:00,2025-11-04T08:35:00Z,time_other_format
+flight,3092,landed_at,26 Nov 2025 10:56 UTC,2025-11-26T10:56:00Z,time_other_format
+flight,3103,landed_at,2025-11-27 12:32:00,2025-11-27T12:32:00Z,time_without_zone
+flight,3176,landed_at,2025-12-04T17:42Z,2025-12-04T17:42:00Z,time_other_format
+flight,3189,landed_at,2025-12-06 10:13:00,2025-12-06T10:13:00Z,time_without_zone
+flight,3232,landed_at,2025-12-11T11:51:00+02:00,2025-12-11T09:51:00Z,time_other_format
+flight,3238,landed_at,2025-12-11T20:28Z,2025-12-11T20:28:00Z,time_other_format
+flight,3287,landed_at,2025-12-18 07:22:00,2025-12-18T07:22:00Z,time_without_zone
+flight,3376,landed_at,2025-12-27T09:06Z,2025-12-27T09:06:00Z,time_other_format
+flight,3397,landed_at,2025-12-29T13:01:00+02:00,2025-12-29T11:01:00Z,time_other_format
+flight,3440,landed_at,23 Dec 2025 07:59 UTC,2025-12-23T07:59:00Z,time_other_format
+flight,3445,landed_at,26 Dec 2025 08:42 UTC,2025-12-26T08:42:00Z,time_other_format
+part_request,12,part_number, FAKE-P004,FAKE-P004,text_case_or_spacing
+part_request,14,part_number, FAKE-P004,FAKE-P004,text_case_or_spacing
+part_request,34,part_number, FAKE-P002,FAKE-P002,text_case_or_spacing
+part_request,46,part_number, FAKE-P004,FAKE-P004,text_case_or_spacing
+part_request,61,part_number,Fake-P012,FAKE-P012,text_case_or_spacing
+part_request,69,part_number,FAKE-P008  ,FAKE-P008,text_case_or_spacing
+part_request,72,part_number,fake-p012,FAKE-P012,text_case_or_spacing
+part_request,90,part_number, FAKE-P009,FAKE-P009,text_case_or_spacing
+part_request,99,part_number,fake-p003,FAKE-P003,text_case_or_spacing
+part_request,104,part_number,Fake-P003,FAKE-P003,text_case_or_spacing
+part_request,107,part_number, FAKE-P004,FAKE-P004,text_case_or_spacing
+part_request,108,part_number, FAKE-P005,FAKE-P005,text_case_or_spacing
+part_request,17,requested_at,2025-03-06T20:24:00+02:00,2025-03-06T18:24:00Z,time_other_format
+part_request,21,requested_at,2025-03-12T09:27:00+02:00,2025-03-12T07:27:00Z,time_other_format
+part_request,41,requested_at,2025-06-06T09:35Z,2025-06-06T09:35:00Z,time_other_format
+part_request,44,requested_at,2025-07-11T06:17:00+02:00,2025-07-11T04:17:00Z,time_other_format
+part_request,50,requested_at,2025-07-30 13:31:00,2025-07-30T13:31:00Z,time_without_zone
+part_request,68,requested_at,07 Oct 2025 17:00 UTC,2025-10-07T17:00:00Z,time_other_format
+part_request,70,requested_at,2025-10-09 11:51:00,2025-10-09T11:51:00Z,time_without_zone
+part_request,78,requested_at,2025-10-21 11:14:00,2025-10-21T11:14:00Z,time_without_zone
+part_request,93,requested_at,04 Dec 2025 08:52 UTC,2025-12-04T08:52:00Z,time_other_format
+part_request,95,requested_at,10 Dec 2025 23:14 UTC,2025-12-10T23:14:00Z,time_other_format
+part_request,62,arrived_at,2025-09-17 22:22:00,2025-09-17T22:22:00Z,time_without_zone
+part_request,63,arrived_at,2025-09-23 11:57:00,2025-09-23T11:57:00Z,time_without_zone
+part_request,79,arrived_at,23 Oct 2025 21:41 UTC,2025-10-23T21:41:00Z,time_other_format
+part_request,98,arrived_at,2025-12-20T17:33Z,2025-12-20T17:33:00Z,time_other_format
+part_request,111,arrived_at,2025-09-14T20:54:00+02:00,2025-09-14T18:54:00Z,time_other_format
+part_request,17,event_id,224,36,points_to_duplicate_event
+part_request,18,event_id,224,36,points_to_duplicate_event
+part_request,56,event_id,226,143,points_to_duplicate_event
+part_request,103,event_id,223,2,points_to_duplicate_event
+part_request,104,event_id,223,2,points_to_duplicate_event
+part_request,105,event_id,225,44,points_to_duplicate_event

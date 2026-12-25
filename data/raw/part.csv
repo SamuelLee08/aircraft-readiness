@@ -1,0 +1,15 @@
+part_number,part_name,category
+FAKE-P001,Pretend fuel squirter,engine
+FAKE-P002,Pretend turbine whisk,engine
+FAKE-P003,Pretend squeeze pump,hydraulics
+ FAKE-P004,Pretend bendy hose,hydraulics
+FAKE-P005,Pretend spark box,electrical
+FAKE-P006,Pretend battery brick,electrical
+FAKE-P007,Pretend wheel hugger,landing gear
+FAKE-P008,Pretend leg spring,landing gear
+FAKE-P009, Pretend sky screen,avionics
+FAKE-P010,Pretend chatter radio,avionics
+FAKE-P011,Pretend panel patch,structure
+FAKE-P012,Pretend hinge plate,structure
+Fake-P002,Pretend turbine whisk,engine
+FAKE-P013,Pretend mystery knob,

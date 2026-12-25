@@ -1,0 +1,15 @@
+tail_number,model,joined_fleet_at,left_fleet_at
+FAKE-001,Fictional Teapot 100,2022-03-01T00:00:00Z,
+FAKE-002,Fictional Teapot 100,2022-03-01T00:00:00Z,
+FAKE-003,Fictional Teapot 100,2022-09-15T00:00:00Z,
+FAKE-004,Fictional Teapot 100,2021-05-10T00:00:00Z,
+FAKE-005,Pretend Pickle 20,2023-01-20T00:00:00Z,
+FAKE-006,Pretend Pickle 20,2023-01-20T00:00:00Z,
+FAKE-007  ,Pretend Pickle 20,2023-06-05T00:00Z,
+FAKE-008,Pretend Pickle 20,2023-11-01T00:00:00Z,
+FAKE-009,Imaginary Marmalade 7,2020-08-01T00:00:00Z,
+FAKE-010,Imaginary Marmalade 7,2024-02-12T00:00:00Z,
+FAKE-011,Imaginary  Marmalade  7,2020-08-01T00:00:00Z,2025-10-31T00:00:00Z
+FAKE-012,Imaginary Marmalade 7,2025-07-01T00:00:00Z,
+FAKE-005,Pretend Pickle 20,2023-01-20T00:00:00Z,
+FAKE-013,Pretend Pickle 20,,

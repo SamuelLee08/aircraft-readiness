@@ -1,0 +1,399 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: aircraft-readiness/tests
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 165 items
+
+tests/test_clean_edge_inputs.py::test_cleaner_accepts_data_with_nothing_wrong FAILED [  0%]
+tests/test_clean_edge_inputs.py::test_cleaner_accepts_a_table_with_only_a_header[part_request] FAILED [  1%]
+tests/test_clean_edge_inputs.py::test_cleaner_accepts_a_table_with_only_a_header[flight] FAILED [  1%]
+tests/test_clean_edge_inputs.py::test_cleaner_accepts_a_table_with_only_a_header[maintenance_event+part_request] FAILED [  2%]
+tests/test_clean_edge_inputs.py::test_one_bad_row_never_blocks_the_whole_load[year-0202] FAILED [  3%]
+tests/test_clean_edge_inputs.py::test_one_bad_row_never_blocks_the_whole_load[non-ascii-digits] FAILED [  3%]
+tests/test_clean_edge_inputs.py::test_one_bad_row_never_blocks_the_whole_load[id-too-big] FAILED [  4%]
+tests/test_clean_edge_inputs.py::test_time_at_the_edge_of_the_calendar_is_a_problem_not_a_crash FAILED [  4%]
+tests/test_clean_edge_inputs.py::test_raw_line_is_still_right_after_a_blank_line FAILED [  5%]
+tests/test_cleaning_rules.py::test_readable_times_become_utc[2025-03-04T08:00:00Z-2025-03-04T08:00:00Z] PASSED [  6%]
+tests/test_cleaning_rules.py::test_readable_times_become_utc[2025-03-04T08:00Z-2025-03-04T08:00:00Z] PASSED [  6%]
+tests/test_cleaning_rules.py::test_readable_times_become_utc[04 Mar 2025 08:00 UTC-2025-03-04T08:00:00Z] PASSED [  7%]
+tests/test_cleaning_rules.py::test_readable_times_become_utc[2025-03-04 08:00:00-2025-03-04T08:00:00Z] PASSED [  7%]
+tests/test_cleaning_rules.py::test_readable_times_become_utc[2025-03-04T01:00:00+02:00-2025-03-03T23:00:00Z] PASSED [  8%]
+tests/test_cleaning_rules.py::test_readable_times_become_utc[2025-03-04T20:30:00-05:30-2025-03-05T02:00:00Z] PASSED [  9%]
+tests/test_cleaning_rules.py::test_uncertain_times_are_not_guessed[03/04/2025 08:00-ambiguous_date] PASSED [  9%]
+tests/test_cleaning_rules.py::test_uncertain_times_are_not_guessed[2025-02-30T08:00:00Z-unreadable_time] PASSED [ 10%]
+tests/test_cleaning_rules.py::test_uncertain_times_are_not_guessed[2025-01-01T24:00:00Z-unreadable_time] PASSED [ 10%]
+tests/test_cleaning_rules.py::test_uncertain_times_are_not_guessed[tomorrow-unreadable_time] PASSED [ 11%]
+tests/test_cleaning_rules.py::test_uncertain_times_are_not_guessed[N/A-unreadable_time] PASSED [ 12%]
+tests/test_cleaning_rules.py::test_several_repairs_in_one_row PASSED     [ 12%]
+tests/test_cleaning_rules.py::test_flag_words[yes-1] PASSED              [ 13%]
+tests/test_cleaning_rules.py::test_flag_words[Y-1] PASSED                [ 13%]
+tests/test_cleaning_rules.py::test_flag_words[TRUE-1] PASSED             [ 14%]
+tests/test_cleaning_rules.py::test_flag_words[no-0] PASSED               [ 15%]
+tests/test_cleaning_rules.py::test_flag_words[N-0] PASSED                [ 15%]
+tests/test_cleaning_rules.py::test_flag_words[False-0] PASSED            [ 16%]
+tests/test_cleaning_rules.py::test_times_are_compared_after_conversion_to_utc PASSED [ 16%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[flight-2,FAKE-001,2025-01-12T08:00:00Z,-missing_required_value] PASSED [ 17%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[flight-2,FAKE-001,03/04/2025 08:00,2025-04-03T09:00:00Z-ambiguous_date] PASSED [ 18%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[flight-2,FAKE-001,2025-01-12T08:00:00Z,2025-01-12T08:00:00Z-end_before_start] PASSED [ 18%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[flight-2,FAKE-001,2025-12-31T23:00:00Z,2026-01-01T00:00:01Z-time_after_as_of] PASSED [ 19%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[flight-2,FAKE-777,2025-01-12T08:00:00Z,2025-01-12T09:00:00Z-unknown_aircraft] PASSED [ 20%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[flight-2,FAKE-001,2021-12-31T23:30:00Z,2022-01-01T00:30:00Z-flight_outside_fleet_time] PASSED [ 20%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[flight-2,FAKE-002,2025-05-31T23:30:00Z,2025-06-01T00:30:00Z-flight_outside_fleet_time] PASSED [ 21%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[flight--2,FAKE-001,2025-01-12T08:00:00Z,2025-01-12T09:00:00Z-invalid_id] PASSED [ 21%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[maintenance_event-2,FAKE-001,scheduled,gremlins,1,2025-03-01T00:00:00Z,-value_not_in_list] PASSED [ 22%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[maintenance_event-2,FAKE-001,scheduled,engine,maybe,2025-03-01T00:00:00Z,-value_not_in_list] PASSED [ 23%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[maintenance_event-2,FAKE-001,unscheduled,planned inspection,1,2025-03-01T00:00:00Z,-inspection_not_scheduled] PASSED [ 23%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[maintenance_event-2,FAKE-001,scheduled,engine,1,2025-03-01T00:00:00Z,soon-unreadable_time] PASSED [ 24%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[part_request-2,1,FAKE-P001,0,2025-02-01T05:00:00Z,,-invalid_quantity] PASSED [ 24%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[part_request-2,1,FAKE-P001,1.5,2025-02-01T05:00:00Z,,-invalid_quantity] PASSED [ 25%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[part_request-2,1,FAKE-P001,1,2025-02-01T05:00:00Z,2025-02-02T00:00:00Z,2025-02-02T00:00:00Z-arrived_and_cancelled] PASSED [ 26%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[part_request-2,1,FAKE-P001,1,2025-02-01T05:00:00Z,2025-02-01T04:00:00Z,-end_before_start] PASSED [ 26%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[part_request-2,1,FAKE-P001,1,2025-02-01T05:00:00Z,,2025-02-01T04:00:00Z-end_before_start] PASSED [ 27%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[part_request-2,77,FAKE-P001,1,2025-02-01T05:00:00Z,,-unknown_event] PASSED [ 27%]
+tests/test_cleaning_rules.py::test_bad_row_is_rejected_and_its_neighbour_kept[part_request-2,1,FAKE-P777,1,2025-02-01T05:00:00Z,,-unknown_part] PASSED [ 28%]
+tests/test_cleaning_rules.py::test_row_with_several_problems_is_rejected_once PASSED [ 29%]
+tests/test_cleaning_rules.py::test_touching_is_allowed[2,FAKE-001,2025-01-31T23:00:00Z,2025-02-01T00:00:00Z] PASSED [ 29%]
+tests/test_cleaning_rules.py::test_touching_is_allowed[2,FAKE-001,2025-02-03T00:00:00Z,2025-02-03T01:00:00Z] PASSED [ 30%]
+tests/test_cleaning_rules.py::test_touching_is_allowed[2,FAKE-002,2025-02-02T00:00:00Z,2025-02-02T01:00:00Z] PASSED [ 30%]
+tests/test_cleaning_rules.py::test_touching_is_allowed[2,FAKE-001,2025-01-10T09:00:00Z,2025-01-10T10:00:00Z] PASSED [ 31%]
+tests/test_cleaning_rules.py::test_touching_is_allowed[2,FAKE-001,2022-01-01T00:00:00Z,2022-01-01T01:00:00Z] PASSED [ 32%]
+tests/test_cleaning_rules.py::test_touching_is_allowed[2,FAKE-002,2025-05-31T23:00:00Z,2025-06-01T00:00:00Z] PASSED [ 32%]
+tests/test_cleaning_rules.py::test_touching_is_allowed[2,FAKE-001,2025-12-31T23:00:00Z,2026-01-01T00:00:00Z] PASSED [ 33%]
+tests/test_cleaning_rules.py::test_exact_repeat_keeps_first_even_if_written_differently PASSED [ 33%]
+tests/test_cleaning_rules.py::test_same_id_with_different_facts_rejects_every_copy PASSED [ 34%]
+tests/test_cleaning_rules.py::test_same_id_conflict_is_noticed_even_if_one_copy_is_also_broken FAILED [ 35%]
+tests/test_cleaning_rules.py::test_duplicate_event_is_dropped_and_its_request_relinked PASSED [ 35%]
+tests/test_cleaning_rules.py::test_similar_but_different_events_both_survive PASSED [ 36%]
+tests/test_cleaning_rules.py::test_same_flight_and_same_request_under_new_ids PASSED [ 36%]
+tests/test_cleaning_rules.py::test_two_versions_of_one_request_reject_both PASSED [ 37%]
+tests/test_cleaning_rules.py::test_one_part_name_with_two_numbers_rejects_both PASSED [ 38%]
+tests/test_cleaning_rules.py::test_flight_during_grounding_is_rejected_and_event_kept PASSED [ 38%]
+tests/test_cleaning_rules.py::test_non_grounding_event_does_not_block_flights PASSED [ 39%]
+tests/test_cleaning_rules.py::test_long_flight_clashes_with_every_flight_inside_it PASSED [ 40%]
+tests/test_cleaning_rules.py::test_rejected_flight_does_not_drag_down_its_neighbour PASSED [ 40%]
+tests/test_cleaning_rules.py::test_children_follow_a_rejected_parent PASSED [ 41%]
+tests/test_cleaning_rules.py::test_odd_but_valid_rows_are_left_alone PASSED [ 41%]
+tests/test_load_and_reproducibility.py::test_blank_becomes_null_and_numbers_become_integers PASSED [ 42%]
+tests/test_load_and_reproducibility.py::test_loading_twice_does_not_double_the_rows PASSED [ 43%]
+tests/test_load_and_reproducibility.py::test_failed_load_leaves_the_old_database_alone[orphan] PASSED [ 43%]
+tests/test_load_and_reproducibility.py::test_failed_load_leaves_the_old_database_alone[backwards] PASSED [ 44%]
+tests/test_load_and_reproducibility.py::test_final_check_reports_an_orphan PASSED [ 44%]
+tests/test_load_and_reproducibility.py::test_failed_first_load_creates_no_database PASSED [ 45%]
+tests/test_load_and_reproducibility.py::test_same_seed_gives_identical_files PASSED [ 46%]
+tests/test_load_and_reproducibility.py::test_another_seed_gives_other_data PASSED [ 46%]
+tests/test_loaded_data.py::test_cross_row_rule[rule 1: flights of one aircraft overlap] PASSED [ 47%]
+tests/test_loaded_data.py::test_cross_row_rule[rule 2: flight during a grounding] PASSED [ 47%]
+tests/test_loaded_data.py::test_cross_row_rule[rule 3: flight outside time in fleet] PASSED [ 48%]
+tests/test_loaded_data.py::test_cross_row_rule[rule 4: same event under two IDs] PASSED [ 49%]
+tests/test_loaded_data.py::test_cross_row_rule[rule 5: time later than the as-of time] PASSED [ 49%]
+tests/test_loaded_data.py::test_cross_row_rule[foreign keys] PASSED      [ 50%]
+tests/test_loaded_data.py::test_every_raw_row_is_either_loaded_or_rejected PASSED [ 50%]
+tests/test_loaded_data.py::test_valid_special_cases_survive_to_the_database[open grounding event-SELECT 1 FROM maintenance_event WHERE ended_at IS NULL AND is_grounding = 1] PASSED [ 51%]
+tests/test_loaded_data.py::test_valid_special_cases_survive_to_the_database[open work that does not ground-SELECT 1 FROM maintenance_event WHERE ended_at IS NULL AND is_grounding = 0] PASSED [ 52%]
+tests/test_loaded_data.py::test_valid_special_cases_survive_to_the_database[event begun before the aircraft joined-SELECT 1 FROM maintenance_event JOIN aircraft USING (tail_number)\n        WHERE started_at < joined_fleet_at] PASSED [ 52%]
+tests/test_loaded_data.py::test_valid_special_cases_survive_to_the_database[part arriving after its event ended-SELECT 1 FROM part_request JOIN maintenance_event USING (event_id)\n        WHERE arrived_at > ended_at] PASSED [ 53%]
+tests/test_loaded_data.py::test_valid_special_cases_survive_to_the_database[part requested before its event-SELECT 1 FROM part_request JOIN maintenance_event USING (event_id)\n        WHERE requested_at < started_at] PASSED [ 53%]
+tests/test_loaded_data.py::test_valid_special_cases_survive_to_the_database[cancelled request-SELECT 1 FROM part_request WHERE cancelled_at IS NOT NULL] PASSED [ 54%]
+tests/test_loaded_data.py::test_project_database_matches_a_fresh_run PASSED [ 55%]
+tests/test_many_flights_warning.py::test_four_flights_give_no_warning_and_a_header_only_file PASSED [ 55%]
+tests/test_many_flights_warning.py::test_five_flights_give_a_warning PASSED [ 56%]
+tests/test_many_flights_warning.py::test_warning_changes_no_rows PASSED  [ 56%]
+tests/test_many_flights_warning.py::test_closed_event_can_also_warn PASSED [ 57%]
+tests/test_many_flights_warning.py::test_two_events_on_the_same_flights_both_warn PASSED [ 58%]
+tests/test_many_flights_warning.py::test_flights_spread_over_two_events_do_not_add_up PASSED [ 58%]
+tests/test_many_flights_warning.py::test_old_warning_is_replaced_on_the_next_run PASSED [ 59%]
+tests/test_schema.py::test_database_refuses_bad_row[aircraft-change0-tail_number GLOB] PASSED [ 60%]
+tests/test_schema.py::test_database_refuses_bad_row[aircraft-change1-tail_number GLOB] PASSED [ 60%]
+tests/test_schema.py::test_database_refuses_bad_row[aircraft-change2-length(trim(model))] PASSED [ 61%]
+tests/test_schema.py::test_database_refuses_bad_row[aircraft-change3-left_fleet_at > joined_fleet_at] PASSED [ 61%]
+tests/test_schema.py::test_database_refuses_bad_row[aircraft-change4-NOT NULL] PASSED [ 62%]
+tests/test_schema.py::test_database_refuses_bad_row[part-change5-part_number GLOB] PASSED [ 63%]
+tests/test_schema.py::test_database_refuses_bad_row[part-change6-UNIQUE constraint failed: part.part_name] PASSED [ 63%]
+tests/test_schema.py::test_database_refuses_bad_row[part-change7-category IN] PASSED [ 64%]
+tests/test_schema.py::test_database_refuses_bad_row[flight-change8-landed_at > took_off_at] PASSED [ 64%]
+tests/test_schema.py::test_database_refuses_bad_row[flight-change9-UNIQUE constraint failed: flight.tail_number] PASSED [ 65%]
+tests/test_schema.py::test_database_refuses_bad_row[flight-change10-UNIQUE constraint failed: flight.flight_id] PASSED [ 66%]
+tests/test_schema.py::test_database_refuses_bad_row[flight-change11-FOREIGN KEY] PASSED [ 66%]
+tests/test_schema.py::test_database_refuses_bad_row[maintenance_event-change12-FOREIGN KEY] PASSED [ 67%]
+tests/test_schema.py::test_database_refuses_bad_row[maintenance_event-change13-reason IN] PASSED [ 67%]
+tests/test_schema.py::test_database_refuses_bad_row[maintenance_event-change14-maintenance_type IN] PASSED [ 68%]
+tests/test_schema.py::test_database_refuses_bad_row[maintenance_event-change15-is_grounding IN] PASSED [ 69%]
+tests/test_schema.py::test_database_refuses_bad_row[maintenance_event-change16-cannot store TEXT] PASSED [ 69%]
+tests/test_schema.py::test_database_refuses_bad_row[maintenance_event-change17-ended_at > started_at] PASSED [ 70%]
+tests/test_schema.py::test_database_refuses_bad_row[maintenance_event-change18-reason <> 'planned inspection'] PASSED [ 70%]
+tests/test_schema.py::test_database_refuses_bad_row[part_request-change19-FOREIGN KEY] PASSED [ 71%]
+tests/test_schema.py::test_database_refuses_bad_row[part_request-change20-FOREIGN KEY] PASSED [ 72%]
+tests/test_schema.py::test_database_refuses_bad_row[part_request-change21-quantity > 0] PASSED [ 72%]
+tests/test_schema.py::test_database_refuses_bad_row[part_request-change22-arrived_at >= requested_at] PASSED [ 73%]
+tests/test_schema.py::test_database_refuses_bad_row[part_request-change23-cancelled_at >= requested_at] PASSED [ 73%]
+tests/test_schema.py::test_database_refuses_bad_row[part_request-change24-arrived_at IS NULL OR] PASSED [ 74%]
+tests/test_schema.py::test_database_refuses_bad_row[part_request-change25-UNIQUE constraint failed: part_request.event_id] PASSED [ 75%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-02-30T08:00:00Z-aircraft-joined_fleet_at] PASSED [ 75%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-02-30T08:00:00Z-aircraft-left_fleet_at] PASSED [ 76%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-02-30T08:00:00Z-flight-took_off_at] PASSED [ 76%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-02-30T08:00:00Z-flight-landed_at] PASSED [ 77%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-02-30T08:00:00Z-maintenance_event-started_at] PASSED [ 78%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-02-30T08:00:00Z-maintenance_event-ended_at] PASSED [ 78%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-02-30T08:00:00Z-part_request-requested_at] PASSED [ 79%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-02-30T08:00:00Z-part_request-arrived_at] PASSED [ 80%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-02-30T08:00:00Z-part_request-cancelled_at] PASSED [ 80%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02 08:00:00-aircraft-joined_fleet_at] PASSED [ 81%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02 08:00:00-aircraft-left_fleet_at] PASSED [ 81%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02 08:00:00-flight-took_off_at] PASSED [ 82%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02 08:00:00-flight-landed_at] PASSED [ 83%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02 08:00:00-maintenance_event-started_at] PASSED [ 83%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02 08:00:00-maintenance_event-ended_at] PASSED [ 84%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02 08:00:00-part_request-requested_at] PASSED [ 84%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02 08:00:00-part_request-arrived_at] PASSED [ 85%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02 08:00:00-part_request-cancelled_at] PASSED [ 86%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02T08:00Z-aircraft-joined_fleet_at] PASSED [ 86%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02T08:00Z-aircraft-left_fleet_at] PASSED [ 87%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02T08:00Z-flight-took_off_at] PASSED [ 87%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02T08:00Z-flight-landed_at] PASSED [ 88%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02T08:00Z-maintenance_event-started_at] PASSED [ 89%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02T08:00Z-maintenance_event-ended_at] PASSED [ 89%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02T08:00Z-part_request-requested_at] PASSED [ 90%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02T08:00Z-part_request-arrived_at] PASSED [ 90%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[2025-01-02T08:00Z-part_request-cancelled_at] PASSED [ 91%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[-aircraft-joined_fleet_at] PASSED [ 92%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[-aircraft-left_fleet_at] PASSED [ 92%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[-flight-took_off_at] PASSED [ 93%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[-flight-landed_at] PASSED [ 93%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[-maintenance_event-started_at] PASSED [ 94%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[-maintenance_event-ended_at] PASSED [ 95%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[-part_request-requested_at] PASSED [ 95%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[-part_request-arrived_at] PASSED [ 96%]
+tests/test_schema.py::test_every_time_column_refuses_bad_times[-part_request-cancelled_at] PASSED [ 96%]
+tests/test_schema.py::test_foreign_keys_are_off_unless_switched_on PASSED [ 97%]
+tests/test_schema.py::test_odd_but_valid_rows_are_accepted[maintenance_event-change0] PASSED [ 98%]
+tests/test_schema.py::test_odd_but_valid_rows_are_accepted[maintenance_event-change1] PASSED [ 98%]
+tests/test_schema.py::test_odd_but_valid_rows_are_accepted[part_request-change2] PASSED [ 99%]
+tests/test_schema.py::test_odd_but_valid_rows_are_accepted[part_request-change3] PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_cleaner_accepts_data_with_nothing_wrong _________________
+tests/test_clean_edge_inputs.py:14: in test_cleaner_accepts_data_with_nothing_wrong
+    project.run_clean(filler=False)
+tests/conftest.py:68: in run_clean
+    clean.main()
+src/clean.py:378: in main
+    write_outputs({"aircraft": aircraft, "part": parts, "flight": flights,
+src/clean.py:365: in write_outputs
+    summary = pd.DataFrame(summarise(log), columns=["source_table", "action", "reason", "rows",
+                           ^^^^^^^^^^^^^^
+src/clean.py:332: in summarise
+    gone = set(zip(rejected["source_table"], rejected["raw_line"]))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/frame.py:4378: in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/indexes/range.py:525: in get_loc
+    raise KeyError(key)
+E   KeyError: 'source_table'
+----------------------------- Captured stdout call -----------------------------
+clean:    aircraft           raw     2  clean     2  rejected    0
+clean:    part               raw     1  clean     1  rejected    0
+clean:    flight             raw     1  clean     1  rejected    0
+clean:    maintenance_event  raw     1  clean     1  rejected    0
+clean:    part_request       raw     1  clean     1  rejected    0
+________ test_cleaner_accepts_a_table_with_only_a_header[part_request] _________
+tests/test_clean_edge_inputs.py:25: in test_cleaner_accepts_a_table_with_only_a_header
+    project.run_clean(filler=False, aircraft=[" FAKE-003,Pretend,2022-01-01T00:00:00Z,", "FAKE-004,Pretend,,"],
+tests/conftest.py:68: in run_clean
+    clean.main()
+src/clean.py:377: in main
+    requests = clean_requests(parts, raw_parts, events, raw_events, new_event_ids, log)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/clean.py:307: in clean_requests
+    _, df = prepare(table, log)
+            ^^^^^^^^^^^^^^^^^^^
+src/clean.py:253: in prepare
+    return df, reject_bad_cells(table, df, problems, log)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/clean.py:154: in reject_bad_cells
+    df = log.reject(table, df, ~df[id_column].str.fullmatch(pattern), "invalid_id")
+                                ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/generic.py:6194: in __getattr__
+    return object.__getattribute__(self, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/accessor.py:230: in __get__
+    return self._accessor(obj)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/strings/accessor.py:194: in __init__
+    self._inferred_dtype = self._validate(data)
+                           ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/strings/accessor.py:248: in _validate
+    raise AttributeError(
+E   AttributeError: Can only use .str accessor with string values, not floating. Did you mean: 'std'?
+___________ test_cleaner_accepts_a_table_with_only_a_header[flight] ____________
+tests/test_clean_edge_inputs.py:25: in test_cleaner_accepts_a_table_with_only_a_header
+    project.run_clean(filler=False, aircraft=[" FAKE-003,Pretend,2022-01-01T00:00:00Z,", "FAKE-004,Pretend,,"],
+tests/conftest.py:68: in run_clean
+    clean.main()
+src/clean.py:376: in main
+    flights = clean_flights(aircraft, raw_tails, events, log)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/clean.py:293: in clean_flights
+    _, df = prepare(table, log)
+            ^^^^^^^^^^^^^^^^^^^
+src/clean.py:253: in prepare
+    return df, reject_bad_cells(table, df, problems, log)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/clean.py:154: in reject_bad_cells
+    df = log.reject(table, df, ~df[id_column].str.fullmatch(pattern), "invalid_id")
+                                ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/generic.py:6194: in __getattr__
+    return object.__getattribute__(self, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/accessor.py:230: in __get__
+    return self._accessor(obj)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/strings/accessor.py:194: in __init__
+    self._inferred_dtype = self._validate(data)
+                           ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/strings/accessor.py:248: in _validate
+    raise AttributeError(
+E   AttributeError: Can only use .str accessor with string values, not floating. Did you mean: 'std'?
+_ test_cleaner_accepts_a_table_with_only_a_header[maintenance_event+part_request] _
+tests/test_clean_edge_inputs.py:25: in test_cleaner_accepts_a_table_with_only_a_header
+    project.run_clean(filler=False, aircraft=[" FAKE-003,Pretend,2022-01-01T00:00:00Z,", "FAKE-004,Pretend,,"],
+tests/conftest.py:68: in run_clean
+    clean.main()
+src/clean.py:375: in main
+    events, raw_events, new_event_ids = clean_events(aircraft, raw_tails, log)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/clean.py:278: in clean_events
+    tidy, df = prepare(table, log)
+               ^^^^^^^^^^^^^^^^^^^
+src/clean.py:253: in prepare
+    return df, reject_bad_cells(table, df, problems, log)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/clean.py:154: in reject_bad_cells
+    df = log.reject(table, df, ~df[id_column].str.fullmatch(pattern), "invalid_id")
+                                ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/generic.py:6194: in __getattr__
+    return object.__getattribute__(self, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/accessor.py:230: in __get__
+    return self._accessor(obj)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/strings/accessor.py:194: in __init__
+    self._inferred_dtype = self._validate(data)
+                           ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/pandas/core/strings/accessor.py:248: in _validate
+    raise AttributeError(
+E   AttributeError: Can only use .str accessor with string values, not floating. Did you mean: 'std'?
+___________ test_one_bad_row_never_blocks_the_whole_load[year-0202] ____________
+tests/test_clean_edge_inputs.py:39: in test_one_bad_row_never_blocks_the_whole_load
+    load.main()
+src/load.py:78: in main
+    build(built)
+src/load.py:46: in build
+    expected = insert_table(conn, table)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/load.py:32: in insert_table
+    conn.executemany(f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({marks})", rows)
+E   sqlite3.IntegrityError: CHECK constraint failed: joined_fleet_at IS strftime('%Y-%m-%dT%H:%M:%SZ', joined_fleet_at)
+----------------------------- Captured stdout call -----------------------------
+clean:    aircraft           raw     3  clean     3  rejected    0
+clean:    part               raw     1  clean     1  rejected    0
+clean:    flight             raw     3  clean     2  rejected    1
+clean:    maintenance_event  raw     1  clean     1  rejected    0
+clean:    part_request       raw     1  clean     1  rejected    0
+clean:    warnings 0
+________ test_one_bad_row_never_blocks_the_whole_load[non-ascii-digits] ________
+tests/test_clean_edge_inputs.py:39: in test_one_bad_row_never_blocks_the_whole_load
+    load.main()
+src/load.py:78: in main
+    build(built)
+src/load.py:46: in build
+    expected = insert_table(conn, table)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/load.py:32: in insert_table
+    conn.executemany(f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({marks})", rows)
+E   sqlite3.IntegrityError: CHECK constraint failed: tail_number GLOB 'FAKE-[0-9][0-9][0-9]'
+----------------------------- Captured stdout call -----------------------------
+clean:    aircraft           raw     3  clean     3  rejected    0
+clean:    part               raw     1  clean     1  rejected    0
+clean:    flight             raw     3  clean     2  rejected    1
+clean:    maintenance_event  raw     1  clean     1  rejected    0
+clean:    part_request       raw     1  clean     1  rejected    0
+clean:    warnings 0
+___________ test_one_bad_row_never_blocks_the_whole_load[id-too-big] ___________
+tests/test_clean_edge_inputs.py:39: in test_one_bad_row_never_blocks_the_whole_load
+    load.main()
+src/load.py:78: in main
+    build(built)
+src/load.py:46: in build
+    expected = insert_table(conn, table)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/load.py:32: in insert_table
+    conn.executemany(f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({marks})", rows)
+E   OverflowError: Python int too large to convert to SQLite INTEGER
+----------------------------- Captured stdout call -----------------------------
+clean:    aircraft           raw     2  clean     2  rejected    0
+clean:    part               raw     1  clean     1  rejected    0
+clean:    flight             raw     4  clean     3  rejected    1
+clean:    maintenance_event  raw     1  clean     1  rejected    0
+clean:    part_request       raw     1  clean     1  rejected    0
+clean:    warnings 0
+load:     aircraft               2 rows
+load:     part                   1 rows
+________ test_time_at_the_edge_of_the_calendar_is_a_problem_not_a_crash ________
+tests/test_clean_edge_inputs.py:45: in test_time_at_the_edge_of_the_calendar_is_a_problem_not_a_crash
+    assert clean.fix_time("0001-01-01T00:00:00+02:00") == (None, None, "unreadable_time")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/clean.py:112: in fix_time
+    return to_text(moment), repair, None
+           ^^^^^^^^^^^^^^^
+src/common.py:33: in to_text
+    return moment.astimezone(timezone.utc).strftime(TIME_FORMAT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   OverflowError: date value out of range
+_______________ test_raw_line_is_still_right_after_a_blank_line ________________
+tests/test_clean_edge_inputs.py:54: in test_raw_line_is_still_right_after_a_blank_line
+    assert lines["902"] == "4"  # whether the blank line itself is logged is left open
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert '3' == '4'
+E     
+E     - 4
+E     + 3
+----------------------------- Captured stdout call -----------------------------
+clean:    aircraft           raw     3  clean     3  rejected    0
+clean:    part               raw     1  clean     1  rejected    0
+clean:    flight             raw     2  clean     1  rejected    1
+clean:    maintenance_event  raw     1  clean     1  rejected    0
+clean:    part_request       raw     1  clean     1  rejected    0
+clean:    warnings 0
+_______ test_same_id_conflict_is_noticed_even_if_one_copy_is_also_broken _______
+tests/test_cleaning_rules.py:131: in test_same_id_conflict_is_noticed_even_if_one_copy_is_also_broken
+    assert project.ids("flight") == ["1"]
+E   AssertionError: assert ['1', '2'] == ['1']
+E     
+E     Left contains one more item: '2'
+E     
+E     Full diff:
+E       [
+E           '1',
+E     +     '2',
+E       ]
+----------------------------- Captured stdout call -----------------------------
+clean:    aircraft           raw     2  clean     2  rejected    0
+clean:    part               raw     1  clean     1  rejected    0
+clean:    flight             raw     5  clean     3  rejected    2
+clean:    maintenance_event  raw     1  clean     1  rejected    0
+clean:    part_request       raw     1  clean     1  rejected    0
+clean:    warnings 0
+=========================== short test summary info ============================
+FAILED tests/test_clean_edge_inputs.py::test_cleaner_accepts_data_with_nothing_wrong
+FAILED tests/test_clean_edge_inputs.py::test_cleaner_accepts_a_table_with_only_a_header[part_request]
+FAILED tests/test_clean_edge_inputs.py::test_cleaner_accepts_a_table_with_only_a_header[flight]
+FAILED tests/test_clean_edge_inputs.py::test_cleaner_accepts_a_table_with_only_a_header[maintenance_event+part_request]
+FAILED tests/test_clean_edge_inputs.py::test_one_bad_row_never_blocks_the_whole_load[year-0202]
+FAILED tests/test_clean_edge_inputs.py::test_one_bad_row_never_blocks_the_whole_load[non-ascii-digits]
+FAILED tests/test_clean_edge_inputs.py::test_one_bad_row_never_blocks_the_whole_load[id-too-big]
+FAILED tests/test_clean_edge_inputs.py::test_time_at_the_edge_of_the_calendar_is_a_problem_not_a_crash
+FAILED tests/test_clean_edge_inputs.py::test_raw_line_is_still_right_after_a_blank_line
+FAILED tests/test_cleaning_rules.py::test_same_id_conflict_is_noticed_even_if_one_copy_is_also_broken
+======================= 10 failed, 155 passed in 11.95s ========================

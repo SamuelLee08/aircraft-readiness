@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: aircraft-readiness/tests
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collected 291 items
+
+tests/test_clean_edge_inputs.py ..................                       [  6%]
+tests/test_cleaning_rules.py ........................................... [ 20%]
+........................                                                 [ 29%]
+tests/test_load_and_reproducibility.py ........                          [ 31%]
+tests/test_loaded_data.py ..............                                 [ 36%]
+tests/test_many_flights_warning.py ............                          [ 40%]
+tests/test_queries.py .................................................. [ 58%]
+.......................................................                  [ 76%]
+tests/test_schema.py ................................................... [ 94%]
+................                                                         [100%]
+
+============================= 291 passed in 8.34s ==============================
